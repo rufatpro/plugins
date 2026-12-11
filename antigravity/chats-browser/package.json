@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-chats-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity MCP App plugin for browsing, filtering, previewing, and linking local conversations.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "esbuild": "^0.25.0",
+    "zod": "^3.24.0"
+  }
+}

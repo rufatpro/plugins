@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chats-browser": {
+      "command": "node",
+      "args": [
+        "--no-warnings",
+        "${PLUGIN_ROOT}/bin/server.mjs"
+      ]
+    }
+  }
+}

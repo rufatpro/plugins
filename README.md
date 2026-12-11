@@ -20,6 +20,8 @@ Each plugin lives in its own directory with a `readme.md`.
 | [Cursor Chat Prompt Library](vscode/cursor-chat-prompt-library/) | VS Code-compatible | 0.8.11 | **Ctrl+Alt+T** (primary), **Ctrl+Alt+Shift+P** → **AI chat**; **1300** templates, **53** categories | [EN](vscode/cursor-chat-prompt-library/readme.md) · [RU](vscode/cursor-chat-prompt-library/readme_ru.md) |
 | [Cursor Chat Prompt Library RU](vscode/cursor-chat-prompt-library-ru/) | VS Code-compatible | 0.6.8 | **1300** Russian prompts, **53** categories; **Ctrl+Alt+Shift+P**; parallel install with EN | [RU](vscode/cursor-chat-prompt-library-ru/readme.md) · [EN](vscode/cursor-chat-prompt-library-ru/readme_en.md) |
 | [Cursor AI Chat Click Redirect](vscode/cursor-ai-chat-click-redirect/) | VS Code-compatible | 0.6.16 | **AI chat** → external IDE by extension; works with Cursor chat focus kept; JetBrains `--line` args fixed (`file` first); optional log | [EN](vscode/cursor-ai-chat-click-redirect/readme.md) · [RU](vscode/cursor-ai-chat-click-redirect/readme_ru.md) |
+| [Antigravity Chats Browser](vscode/antigravity-chats-browser/) | VS Code-compatible | 0.3.0 | Browse, search, filter, and open all local Antigravity chats directly in Antigravity IDE's chat panel in 1 click (`antigravity.openConversation`) or preview transcripts; no MCP plugin required | [EN](vscode/antigravity-chats-browser/readme.md) · [RU](vscode/antigravity-chats-browser/readme_ru.md) |
+| [Chats Browser](antigravity/chats-browser/) | Antigravity | 0.1.0 | Browse, search, filter, and preview all local Antigravity chats in a side/sidebar MCP App + `/chats` skill with clickable `conversation://` links | [EN](antigravity/chats-browser/readme.md) · [RU](antigravity/chats-browser/readme_ru.md) |
 
 > VS Code-compatible extensions live under `vscode/<name>/`. They work in **VS Code**, **Cursor**, **Google Antigravity IDE**, and other VS Code forks (Open VSX or VSIX).
 
@@ -39,6 +41,13 @@ plugins/            ← git root (plugins)
     <extension-name>/
       readme.md
       package.json
+      src/
+  antigravity/
+    <plugin-name>/
+      readme.md
+      plugin.json
+      mcp_config.json
+      bin/
       src/
 ```
 

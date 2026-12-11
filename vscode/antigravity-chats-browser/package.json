@@ -1,0 +1,118 @@
+{
+  "name": "antigravity-chats-browser",
+  "displayName": "Antigravity Chats Browser",
+  "description": "Browse, search, filter, and read all local Google Antigravity conversations right in VS Code, Antigravity IDE, and Cursor — no MCP plugin required.",
+  "version": "0.3.0",
+  "publisher": "rufat",
+  "license": "MIT",
+  "readme": "readme.md",
+  "changelog": "CHANGELOG.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rufatpro/plugins.git"
+  },
+  "homepage": "https://github.com/rufatpro/plugins/tree/main/vscode/antigravity-chats-browser",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "images/icon.png",
+  "keywords": [
+    "antigravity",
+    "chats",
+    "history",
+    "conversations",
+    "gemini",
+    "browser"
+  ],
+  "activationEvents": [
+    "onView:antigravityChats.sidebarView",
+    "onCommand:antigravityChats.quickPick",
+    "onCommand:antigravityChats.refresh",
+    "onCommand:antigravityChats.focus"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-chats-container",
+          "title": "Antigravity Chats",
+          "icon": "images/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-chats-container": [
+        {
+          "type": "webview",
+          "id": "antigravityChats.sidebarView",
+          "name": "Conversations"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityChats.focus",
+        "title": "Antigravity Chats: Focus Sidebar"
+      },
+      {
+        "command": "antigravityChats.quickPick",
+        "title": "Antigravity Chats: Quick Pick Conversation"
+      },
+      {
+        "command": "antigravityChats.refresh",
+        "title": "Antigravity Chats: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "antigravityChats.refresh",
+          "when": "view == antigravityChats.sidebarView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Antigravity Chats Browser",
+      "properties": {
+        "antigravityChats.dataDir": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Antigravity data directory (defaults to ~/.gemini/antigravity)."
+        },
+        "antigravityChats.maxTranscriptMessages": {
+          "type": "number",
+          "default": 120,
+          "minimum": 10,
+          "maximum": 500,
+          "description": "Maximum number of recent messages loaded when opening a conversation transcript."
+        },
+        "antigravityChats.defaultClickAction": {
+          "type": "string",
+          "enum": [
+            "openInChat",
+            "preview"
+          ],
+          "default": "openInChat",
+          "enumDescriptions": [
+            "Open directly in the native Antigravity Chat panel (falls back to transcript preview in VS Code/Cursor).",
+            "Open the local transcript preview tab in the editor."
+          ],
+          "description": "What happens when you click a conversation row in the sidebar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "lint": "echo \"No lint configured\""
+  },
+  "vsce": {
+    "baseContentUrl": "https://github.com/rufatpro/plugins/tree/main/vscode/antigravity-chats-browser"
+  }
+}

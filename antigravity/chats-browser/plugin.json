@@ -1,0 +1,18 @@
+{
+  "name": "chats-browser",
+  "displayName": "Chats Browser",
+  "version": "0.1.0",
+  "description": "Browse, search, filter, and preview all local Antigravity conversations in a dedicated sidebar/side-pane MCP App, and drop clickable conversation:// links directly into chat.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Rufat",
+    "url": "https://rufat.top/"
+  },
+  "homepage": "https://github.com/rufatpro/plugins/tree/main/antigravity/chats-browser",
+  "repository": "https://github.com/rufatpro/plugins",
+  "suggestedPrompts": [
+    "Open the Chats Browser panel",
+    "List my recent conversations with clickable links",
+    "Find old conversations from last month"
+  ]
+}
