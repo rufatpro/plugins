@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-11
+
+- New extension icon (chat bubble with search magnifier) for the Marketplace / Extensions view.
+
 ## 0.3.0 - 2026-12-11
 
 - **Direct 1-click native chat switching**: uses Antigravity IDE's built-in `antigravity.openConversation` command to switch the Antigravity Chat panel straight to any conversation ID — no clipboard hacks, no SendKeys, no delays.

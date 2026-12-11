@@ -26,12 +26,12 @@
 build.bat
 ```
 
-Собирает `build\antigravity-chats-browser-0.3.0.vsix`.
+Собирает `build\antigravity-chats-browser-0.3.1.vsix`.
 
 Установка в **Antigravity IDE / VS Code / Cursor**:
 1. Откройте **Extensions** (`Ctrl+Shift+X`).
 2. Нажмите **`...`** вверху панели → **Install from VSIX...**.
-3. Выберите файл `build\antigravity-chats-browser-0.3.0.vsix`.
+3. Выберите файл `build\antigravity-chats-browser-0.3.1.vsix`.
 
 ## Лицензия
 

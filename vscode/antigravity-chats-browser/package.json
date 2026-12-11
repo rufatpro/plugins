@@ -2,7 +2,7 @@
   "name": "antigravity-chats-browser",
   "displayName": "Antigravity Chats Browser",
   "description": "Browse, search, filter, and read all local Google Antigravity conversations right in VS Code, Antigravity IDE, and Cursor — no MCP plugin required.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "rufat",
   "license": "MIT",
   "readme": "readme.md",

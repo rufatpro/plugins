@@ -26,12 +26,12 @@ Standalone **VS Code / Antigravity IDE / Cursor** extension to browse, search, f
 build.bat
 ```
 
-Produces `build\antigravity-chats-browser-0.3.0.vsix`.
+Produces `build\antigravity-chats-browser-0.3.1.vsix`.
 
 Install in **Antigravity IDE / VS Code / Cursor**:
 1. Open **Extensions** (`Ctrl+Shift+X`).
 2. Click **`...`** (Views and More Actions) → **Install from VSIX...**.
-3. Select `build\antigravity-chats-browser-0.3.0.vsix`.
+3. Select `build\antigravity-chats-browser-0.3.1.vsix`.
 
 ## License
 
