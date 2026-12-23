@@ -182,10 +182,15 @@ function oneLine(text) {
   return String(text || "").replace(/\s+/g, " ").trim();
 }
 
-function truncate(text, max) {
+// Keeps the first `startLen` and the last `endLen` characters of a long text.
+// Short text (<= startLen + endLen) is returned whole; a zero length drops that part.
+function truncate(text, startLen, endLen) {
   const t = oneLine(text);
-  if (t.length <= max) return t;
-  return `${t.slice(0, Math.max(1, max - 1)).trimEnd()}…`;
+  if (t.length <= startLen + endLen) return t;
+  const head = startLen > 0 ? t.slice(0, startLen).trimEnd() : "";
+  const tail = endLen > 0 ? t.slice(t.length - endLen).trimStart() : "";
+  if (head && tail) return `${head} … ${tail}`;
+  return head ? `${head}…` : `…${tail}`;
 }
 
 function baseName(p) {
@@ -229,13 +234,13 @@ async function summarizeFile(filePath, projectKey, stat, opts) {
     const title =
       oneLine(tail.customTitle || head.customTitle) ||
       oneLine(tail.aiTitle || head.aiTitle) ||
-      (firstUser ? truncate(firstUser.text, 100) : "") ||
+      (firstUser ? truncate(firstUser.text, 100, 0) : "") ||
       id;
 
     const cwd = head.cwd || tail.cwd || "";
     const preview = source.slice(-need).map((m) => ({
       role: m.role,
-      text: truncate(m.text, opts.previewMaxLength),
+      text: truncate(m.text, opts.previewStartLength, opts.previewEndLength),
       timestamp: m.timestamp,
     }));
     const last = source[source.length - 1];
@@ -276,10 +281,17 @@ async function mapLimit(items, limit, fn) {
 }
 
 async function loadConversations(customDataDir, options = {}) {
+  const len = (v, def) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(5000, Math.max(0, Math.round(n))) : def;
+  };
   const opts = {
     previewMessages: Math.max(1, options.previewMessages || 2),
-    previewMaxLength: Math.max(20, options.previewMaxLength || 300),
+    previewStartLength: len(options.previewStartLength, 500),
+    previewEndLength: len(options.previewEndLength, 500),
   };
+  // Both parts disabled would show nothing: fall back to the end of the message.
+  if (opts.previewStartLength + opts.previewEndLength === 0) opts.previewEndLength = 500;
   const dataDir = resolveDataDir(customDataDir);
   const projectsDir = path.join(dataDir, "projects");
 
@@ -307,7 +319,7 @@ async function loadConversations(customDataDir, options = {}) {
     }
   }
 
-  const cacheKeyOpts = `${opts.previewMessages}:${opts.previewMaxLength}`;
+  const cacheKeyOpts = `${opts.previewMessages}:${opts.previewStartLength}:${opts.previewEndLength}`;
   const livePaths = new Set(files.map((f) => f.filePath));
   for (const key of summaryCache.keys()) {
     if (!livePaths.has(key)) summaryCache.delete(key);

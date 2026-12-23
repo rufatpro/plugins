@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 - 2026-12-23
+
+- The list previews of long messages now show both the **beginning and the end** of a message (`beginning … end`) instead of only the beginning. The two parts are set by separate settings: `claudeChats.previewStartLength` (default `500` characters) and `claudeChats.previewEndLength` (default `500`); `0` hides that part. A message not longer than both lengths together is shown whole.
+- **Breaking:** `claudeChats.previewMaxLength` is replaced by these two settings (its old value is ignored; to get the old behaviour set start to the old length and end to `0`).
+
 ## 0.3.0 - 2026-12-23
 
 - Only the chats of the currently opened folder are listed by default. New setting `claudeChats.projectScope`: `currentProject` (default; if no folder is opened, all chats are shown) or `all`.

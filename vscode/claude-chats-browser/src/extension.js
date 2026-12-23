@@ -11,7 +11,8 @@ function getConfig() {
   return {
     dataDir: cfg.get("dataDir", ""),
     previewMessages: cfg.get("previewMessages", 2),
-    previewMaxLength: cfg.get("previewMaxLength", 300),
+    previewStartLength: cfg.get("previewStartLength", 500),
+    previewEndLength: cfg.get("previewEndLength", 500),
     maxTranscriptMessages: cfg.get("maxTranscriptMessages", 200),
     projectScope: cfg.get("projectScope", "currentProject"),
     messageOrder: cfg.get("messageOrder", "newestFirst"),
@@ -54,7 +55,8 @@ function activate(context) {
     const cfg = getConfig();
     const data = await loadConversations(cfg.dataDir, {
       previewMessages: cfg.previewMessages,
-      previewMaxLength: cfg.previewMaxLength,
+      previewStartLength: cfg.previewStartLength,
+      previewEndLength: cfg.previewEndLength,
     });
 
     let result = { ...data, scope: "" };

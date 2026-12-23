@@ -2,7 +2,7 @@
   "name": "claude-chats-browser",
   "displayName": "Claude Chats Browser",
   "description": "Browse local Claude Code conversations (current project or all) as a list with the latest messages of each chat, search, filter by project, read a full transcript, open a chat in the Claude Code side bar or resume it in a terminal — in the Activity Bar, Explorer or secondary side bar of VS Code and Cursor.",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "publisher": "rufat",
   "license": "MIT",
   "readme": "readme.md",
@@ -118,12 +118,19 @@
           "maximum": 6,
           "description": "How many of the latest messages to show under each chat in the list."
         },
-        "claudeChats.previewMaxLength": {
+        "claudeChats.previewStartLength": {
           "type": "number",
-          "default": 300,
-          "minimum": 50,
+          "default": 500,
+          "minimum": 0,
           "maximum": 5000,
-          "description": "Maximum length (in characters) of each latest-message preview under a chat in the list. Longer messages are truncated with an ellipsis."
+          "description": "How many characters from the BEGINNING of each message to show in the list preview. 0 = do not show the beginning. A message not longer than start + end lengths is shown whole."
+        },
+        "claudeChats.previewEndLength": {
+          "type": "number",
+          "default": 500,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "How many characters from the END of each message to show in the list preview (where the conclusion usually is). 0 = do not show the end. If both lengths are 0, the last 500 characters are shown."
         },
         "claudeChats.maxTranscriptMessages": {
           "type": "number",

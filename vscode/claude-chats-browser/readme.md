@@ -7,7 +7,7 @@
 ## Features
 
 - **Dedicated Activity Bar panel (`Claude Chats`)**: the chats of the opened project (or of all projects, see `claudeChats.projectScope`), newest first, grouped by day; the messages under each chat are newest first too (`claudeChats.messageOrder`). Each card shows the chat title, the project folder, the time of the last activity and the latest messages (`You` / `Claude`).
-- **Configurable preview**: choose how many latest messages are shown per chat (`claudeChats.previewMessages`, default `2`) and how long each preview is (`claudeChats.previewMaxLength`, default `300` characters).
+- **Configurable preview**: choose how many latest messages are shown per chat (`claudeChats.previewMessages`, default `2`) and how many characters of the beginning and of the end of each message are shown (`claudeChats.previewStartLength` / `claudeChats.previewEndLength`, defaults `500` / `500`).
 - **Instant search & filter**: search across titles, project names, session IDs and the previewed messages; filter by project. By default only the chats of the currently opened folder are listed; set `claudeChats.projectScope` to `all` to see the chats of every project.
 - **Three places to find it**: the Activity Bar (`Claude Chats` icon), a collapsible **Claude Chats** section in the Explorer, and the **secondary side bar** (where AI chats usually live; VS Code only). All three show the same list.
 - **Chat info and full transcript**: a click on a chat opens a tab with its info (title, folder, date, session ID) and the whole conversation, read-only (`Ctrl+F` works). Tool calls, thinking blocks and service records are hidden, so only the real dialog remains. Buttons: **Open in Claude Code**, **Resume in Terminal**, **Copy Resume Command**, **Open as Markdown**, **Copy ID**, **Reveal File**.
@@ -23,7 +23,8 @@
 | --- | --- | --- |
 | `claudeChats.dataDir` | `""` (`~/.claude`, or `CLAUDE_CONFIG_DIR` if set) | Custom path to the Claude Code data folder; chats are read from its `projects` subfolder. |
 | `claudeChats.previewMessages` | `2` | How many of the latest messages to show under each chat (1–6). |
-| `claudeChats.previewMaxLength` | `300` | Maximum length in characters of each message preview in the list (50–5000). Longer messages are cut with `…`. |
+| `claudeChats.previewStartLength` | `500` | How many characters from the **beginning** of each message are shown in the list (0–5000, `0` = hide the beginning). |
+| `claudeChats.previewEndLength` | `500` | How many characters from the **end** of each message are shown in the list (0–5000, `0` = hide the end). A message not longer than start + end is shown whole; longer ones look like `beginning … end`. |
 | `claudeChats.maxTranscriptMessages` | `200` | Maximum number of recent messages loaded when opening a transcript. |
 | `claudeChats.defaultClickAction` | `"transcript"` | Click on a chat: `"transcript"` (open the info tab with the messages; it has the Open in Claude Code button) or `"openInClaude"` (open the session straight in the Claude Code chat). |
 | `claudeChats.messageOrder` | `"newestFirst"` | Order of messages in the list previews and in the transcript tab: `"newestFirst"` (latest on top) or `"oldestFirst"` (chronological). **Open as Markdown** always exports chronologically. |
@@ -44,12 +45,12 @@
 build.bat
 ```
 
-Produces `build\claude-chats-browser-0.3.0.vsix`.
+Produces `build\claude-chats-browser-0.3.2.vsix`.
 
 Install in **VS Code / Cursor**:
 1. Open **Extensions** (`Ctrl+Shift+X`).
 2. Click **`...`** (Views and More Actions) → **Install from VSIX...**.
-3. Select `build\claude-chats-browser-0.3.0.vsix`.
+3. Select `build\claude-chats-browser-0.3.2.vsix`.
 
 ## License
 
