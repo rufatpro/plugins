@@ -1,0 +1,184 @@
+{
+  "name": "claude-chats-browser",
+  "displayName": "Claude Chats Browser",
+  "description": "Browse local Claude Code conversations (current project or all) as a list with the latest messages of each chat, search, filter by project, read a full transcript, open a chat in the Claude Code side bar or resume it in a terminal — in the Activity Bar, Explorer or secondary side bar of VS Code and Cursor.",
+  "version": "0.3.0",
+  "publisher": "rufat",
+  "license": "MIT",
+  "readme": "readme.md",
+  "changelog": "CHANGELOG.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rufatpro/plugins.git"
+  },
+  "homepage": "https://github.com/rufatpro/plugins/tree/main/vscode/claude-chats-browser",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "images/icon.png",
+  "keywords": [
+    "claude",
+    "claude code",
+    "anthropic",
+    "chats",
+    "history",
+    "conversations",
+    "sessions",
+    "browser"
+  ],
+  "activationEvents": [
+    "onView:claudeChats.sidebarView",
+    "onView:claudeChats.explorerView",
+    "onView:claudeChats.secondaryView",
+    "onCommand:claudeChats.quickPick",
+    "onCommand:claudeChats.refresh",
+    "onCommand:claudeChats.focus"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-chats-container",
+          "title": "Claude Chats",
+          "icon": "images/sidebar-icon.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "claude-chats-secondary",
+          "title": "Claude Chats",
+          "icon": "images/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claude-chats-container": [
+        {
+          "type": "webview",
+          "id": "claudeChats.sidebarView",
+          "name": "Conversations"
+        }
+      ],
+      "claude-chats-secondary": [
+        {
+          "type": "webview",
+          "id": "claudeChats.secondaryView",
+          "name": "Conversations"
+        }
+      ],
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "claudeChats.explorerView",
+          "name": "Claude Chats",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeChats.focus",
+        "title": "Claude Chats: Focus Sidebar"
+      },
+      {
+        "command": "claudeChats.quickPick",
+        "title": "Claude Chats: Quick Pick Conversation"
+      },
+      {
+        "command": "claudeChats.refresh",
+        "title": "Claude Chats: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeChats.refresh",
+          "when": "view == claudeChats.sidebarView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Chats Browser",
+      "properties": {
+        "claudeChats.dataDir": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Claude Code data directory (defaults to ~/.claude, chats are read from its 'projects' subfolder)."
+        },
+        "claudeChats.previewMessages": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "How many of the latest messages to show under each chat in the list."
+        },
+        "claudeChats.previewMaxLength": {
+          "type": "number",
+          "default": 300,
+          "minimum": 50,
+          "maximum": 5000,
+          "description": "Maximum length (in characters) of each latest-message preview under a chat in the list. Longer messages are truncated with an ellipsis."
+        },
+        "claudeChats.maxTranscriptMessages": {
+          "type": "number",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "Maximum number of recent messages loaded when opening a conversation transcript."
+        },
+        "claudeChats.defaultClickAction": {
+          "type": "string",
+          "enum": [
+            "transcript",
+            "openInClaude"
+          ],
+          "default": "transcript",
+          "enumDescriptions": [
+            "Open a tab with the chat info and its messages; it has the Open in Claude Code button.",
+            "Open the session straight in the Claude Code chat (a chat of another folder asks first, because Claude Code would show it empty)."
+          ],
+          "description": "What happens when you click a chat in the list."
+        },
+        "claudeChats.messageOrder": {
+          "type": "string",
+          "enum": [
+            "newestFirst",
+            "oldestFirst"
+          ],
+          "default": "newestFirst",
+          "enumDescriptions": [
+            "The latest message is on top (reverse chronological order).",
+            "The oldest message is on top, the latest at the bottom (chronological order)."
+          ],
+          "description": "Order of messages in the list previews and in the transcript tab."
+        },
+        "claudeChats.projectScope": {
+          "type": "string",
+          "enum": [
+            "currentProject",
+            "all"
+          ],
+          "default": "currentProject",
+          "enumDescriptions": [
+            "Show only the chats of the currently opened workspace folder. If no folder is opened, all chats are shown.",
+            "Show the chats of all projects."
+          ],
+          "description": "Which chats to list."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "lint": "echo \"No lint configured\""
+  },
+  "vsce": {
+    "baseContentUrl": "https://github.com/rufatpro/plugins/tree/main/vscode/claude-chats-browser"
+  }
+}
