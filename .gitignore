@@ -17,3 +17,7 @@ old_bad
 local.properties
 
 scripts
+
+# Kotlin sources copied into bin/ by the IDE in JetBrains plugins (not release content).
+# antigravity/chats-browser/bin is tracked on purpose, so the rule is not a generic bin/.
+/jetbrains/*/bin/
