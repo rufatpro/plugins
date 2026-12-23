@@ -153,6 +153,17 @@ function buildSidebarHtml(webview) {
       color: var(--vscode-textLink-foreground);
     }
     .pv-user .who { color: var(--vscode-charts-green, #4caf50); }
+    .gap {
+      display: inline-block;
+      margin: 0;
+      padding: 0 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--vscode-badge-foreground);
+      background: var(--vscode-badge-background);
+    }
     .actions { flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; }
     .act-btn {
       width: 22px;
@@ -202,6 +213,10 @@ function buildSidebarHtml(webview) {
     const statsEl = document.getElementById("stats");
     const listEl = document.getElementById("list");
 
+    // Highlights the "[...]" gap marker between the start and the end of a long message.
+    function fmtPreview(s) {
+      return esc(s).replace("[...]", '<span class="gap">&middot;&middot;&middot;</span>');
+    }
     function esc(s) {
       return String(s || "")
         .replace(/&/g, "&amp;")
@@ -295,7 +310,7 @@ function buildSidebarHtml(webview) {
           if (info.messageOrder !== "oldestFirst") ordered.reverse();
           const previews = ordered.map((m) =>
             '<div class="pv pv-' + esc(m.role) + '" title="' + esc(m.text) + '">' +
-              '<span class="who">' + (m.role === "user" ? "You" : "Claude") + '</span> ' + esc(m.text) +
+              '<span class="who">' + (m.role === "user" ? "You" : "Claude") + '</span> ' + fmtPreview(m.text) +
             '</div>'
           ).join("");
           html.push(

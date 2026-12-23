@@ -184,13 +184,15 @@ function oneLine(text) {
 
 // Keeps the first `startLen` and the last `endLen` characters of a long text.
 // Short text (<= startLen + endLen) is returned whole; a zero length drops that part.
-function truncate(text, startLen, endLen) {
+// The "[...]" marker is padded with `gapSpaces` non-breaking spaces on the sides that have text.
+function truncate(text, startLen, endLen, gapSpaces) {
   const t = oneLine(text);
   if (t.length <= startLen + endLen) return t;
   const head = startLen > 0 ? t.slice(0, startLen).trimEnd() : "";
   const tail = endLen > 0 ? t.slice(t.length - endLen).trimStart() : "";
-  if (head && tail) return `${head} … ${tail}`;
-  return head ? `${head}…` : `…${tail}`;
+  // "[...]" is easier to notice than a lone "…"; the sidebar highlights it.
+  const pad = "\u00a0".repeat(Math.max(0, gapSpaces));
+  return `${head ? head + pad : ""}[...]${tail ? pad + tail : ""}`;
 }
 
 function baseName(p) {
@@ -234,13 +236,13 @@ async function summarizeFile(filePath, projectKey, stat, opts) {
     const title =
       oneLine(tail.customTitle || head.customTitle) ||
       oneLine(tail.aiTitle || head.aiTitle) ||
-      (firstUser ? truncate(firstUser.text, 100, 0) : "") ||
+      (firstUser ? truncate(firstUser.text, 100, 0, 1) : "") ||
       id;
 
     const cwd = head.cwd || tail.cwd || "";
     const preview = source.slice(-need).map((m) => ({
       role: m.role,
-      text: truncate(m.text, opts.previewStartLength, opts.previewEndLength),
+      text: truncate(m.text, opts.previewStartLength, opts.previewEndLength, opts.previewGapSpaces),
       timestamp: m.timestamp,
     }));
     const last = source[source.length - 1];
@@ -289,6 +291,7 @@ async function loadConversations(customDataDir, options = {}) {
     previewMessages: Math.max(1, options.previewMessages || 2),
     previewStartLength: len(options.previewStartLength, 500),
     previewEndLength: len(options.previewEndLength, 500),
+    previewGapSpaces: Math.min(20, len(options.previewGapSpaces, 5)),
   };
   // Both parts disabled would show nothing: fall back to the end of the message.
   if (opts.previewStartLength + opts.previewEndLength === 0) opts.previewEndLength = 500;
@@ -319,7 +322,7 @@ async function loadConversations(customDataDir, options = {}) {
     }
   }
 
-  const cacheKeyOpts = `${opts.previewMessages}:${opts.previewStartLength}:${opts.previewEndLength}`;
+  const cacheKeyOpts = `${opts.previewMessages}:${opts.previewStartLength}:${opts.previewEndLength}:${opts.previewGapSpaces}`;
   const livePaths = new Set(files.map((f) => f.filePath));
   for (const key of summaryCache.keys()) {
     if (!livePaths.has(key)) summaryCache.delete(key);

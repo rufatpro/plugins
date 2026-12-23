@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 - 2026-12-23
+
+- The cut in the middle of a long message is now marked with a clearly visible `[...]` (shown as a badge in the list) instead of a lone `…`.
+- The mark is padded with non-breaking spaces on both sides; their number is set by the new setting `claudeChats.previewGapSpaces` (default `5`, `0` = no extra spaces).
+
 ## 0.3.2 - 2026-12-23
 
 - The list previews of long messages now show both the **beginning and the end** of a message (`beginning … end`) instead of only the beginning. The two parts are set by separate settings: `claudeChats.previewStartLength` (default `500` characters) and `claudeChats.previewEndLength` (default `500`); `0` hides that part. A message not longer than both lengths together is shown whole.

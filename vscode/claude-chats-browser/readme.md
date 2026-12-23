@@ -24,7 +24,8 @@
 | `claudeChats.dataDir` | `""` (`~/.claude`, or `CLAUDE_CONFIG_DIR` if set) | Custom path to the Claude Code data folder; chats are read from its `projects` subfolder. |
 | `claudeChats.previewMessages` | `2` | How many of the latest messages to show under each chat (1–6). |
 | `claudeChats.previewStartLength` | `500` | How many characters from the **beginning** of each message are shown in the list (0–5000, `0` = hide the beginning). |
-| `claudeChats.previewEndLength` | `500` | How many characters from the **end** of each message are shown in the list (0–5000, `0` = hide the end). A message not longer than start + end is shown whole; longer ones look like `beginning … end`. |
+| `claudeChats.previewEndLength` | `500` | How many characters from the **end** of each message are shown in the list (0–5000, `0` = hide the end). A message not longer than start + end is shown whole; longer ones are cut in the middle and marked with `[...]` (highlighted in the list). |
+| `claudeChats.previewGapSpaces` | `5` | How many non-breaking spaces to put before and after the `[...]` mark in the list preview (0–20). |
 | `claudeChats.maxTranscriptMessages` | `200` | Maximum number of recent messages loaded when opening a transcript. |
 | `claudeChats.defaultClickAction` | `"transcript"` | Click on a chat: `"transcript"` (open the info tab with the messages; it has the Open in Claude Code button) or `"openInClaude"` (open the session straight in the Claude Code chat). |
 | `claudeChats.messageOrder` | `"newestFirst"` | Order of messages in the list previews and in the transcript tab: `"newestFirst"` (latest on top) or `"oldestFirst"` (chronological). **Open as Markdown** always exports chronologically. |
@@ -45,12 +46,12 @@
 build.bat
 ```
 
-Produces `build\claude-chats-browser-0.3.2.vsix`.
+Produces `build\claude-chats-browser-0.3.3.vsix`.
 
 Install in **VS Code / Cursor**:
 1. Open **Extensions** (`Ctrl+Shift+X`).
 2. Click **`...`** (Views and More Actions) → **Install from VSIX...**.
-3. Select `build\claude-chats-browser-0.3.2.vsix`.
+3. Select `build\claude-chats-browser-0.3.3.vsix`.
 
 ## License
 

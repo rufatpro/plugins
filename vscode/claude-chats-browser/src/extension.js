@@ -13,6 +13,7 @@ function getConfig() {
     previewMessages: cfg.get("previewMessages", 2),
     previewStartLength: cfg.get("previewStartLength", 500),
     previewEndLength: cfg.get("previewEndLength", 500),
+    previewGapSpaces: cfg.get("previewGapSpaces", 5),
     maxTranscriptMessages: cfg.get("maxTranscriptMessages", 200),
     projectScope: cfg.get("projectScope", "currentProject"),
     messageOrder: cfg.get("messageOrder", "newestFirst"),
@@ -57,6 +58,7 @@ function activate(context) {
       previewMessages: cfg.previewMessages,
       previewStartLength: cfg.previewStartLength,
       previewEndLength: cfg.previewEndLength,
+      previewGapSpaces: cfg.previewGapSpaces,
     });
 
     let result = { ...data, scope: "" };
